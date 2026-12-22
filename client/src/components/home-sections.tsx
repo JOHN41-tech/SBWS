@@ -44,7 +44,7 @@ export function Hero() {
           {HERO_LINES.map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.06em]">
               <motion.span
-                className={`block text-[13.5vw] leading-[0.98] sm:text-[11vw] lg:text-[8.2rem] xl:text-[9.5rem] ${i === 3 ? "iridescent-text" : "text-white"}`}
+                className={`block text-[12vw] leading-[1.02] sm:text-[9.5vw] lg:text-[6.9rem] xl:text-[7.9rem] ${i === 3 ? "iridescent-text" : "text-white"}`}
                 initial={{ y: "110%" }}
                 animate={{ y: 0 }}
                 transition={{ delay: 0.45 + i * 0.13, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
