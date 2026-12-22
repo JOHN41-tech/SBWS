@@ -1,52 +1,76 @@
+import { lazy, Suspense, useEffect } from "react";
+import { Route, Switch, useLocation } from "wouter";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
-import { useEffect } from "react";
-import { toast } from "sonner";
-import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
-import { loginErrorMessage } from "./const";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
+import { ScrollToTop } from "@/components/site";
+import NotFound from "@/pages/NotFound";
 
-// NOTE: About pages
-// - When the app has many pages, lazy-load them instead of importing each one above:
-//   `const Foo = lazy(() => import("./pages/Foo"))`, and wrap `<Switch>` in `<Suspense>`
-// - A page imported above is fetched on every load, and Preview requests each source file
-//   separately, so the number of requests grows with the number of pages
+const HomePage = lazy(() => import("./pages/pages").then((m) => ({ default: m.HomePage })));
+const ServicePage = lazy(() => import("./pages/pages").then((m) => ({ default: m.ServicePage })));
+const WorkPage = lazy(() => import("./pages/pages").then((m) => ({ default: m.WorkPage })));
+const ContactPage = lazy(() => import("./pages/pages").then((m) => ({ default: m.ContactPage })));
+const LegalPage = lazy(() => import("./pages/pages").then((m) => ({ default: m.LegalPage })));
+const JournalPage = lazy(() => import("./pages/journal").then((m) => ({ default: m.JournalPage })));
+const ArticlePage = lazy(() => import("./pages/journal").then((m) => ({ default: m.ArticlePage })));
+const EstimatorPage = lazy(() => import("./pages/forms").then((m) => ({ default: m.EstimatorPage })));
+const AuditsPage = lazy(() => import("./pages/forms").then((m) => ({ default: m.AuditsPage })));
+
+function PageFallback() {
+  return (
+    <div className="grid min-h-screen place-items-center bg-[#050505]">
+      <div className="flex flex-col items-center gap-4">
+        <span className="block h-4 w-4 rotate-45 rounded-[3px] border-2 border-white/70 animate-pulse" />
+        <p className="text-xs uppercase tracking-[0.3em] text-white/40">Sandbox Web Studio</p>
+      </div>
+    </div>
+  );
+}
+
+function TitleManager() {
+  const [loc] = useLocation();
+  useEffect(() => {
+    const base = "Sandbox Web Studio — Custom Websites, eCommerce & Automation in Chennai";
+    if (loc === "/") document.title = base;
+    else if (loc === "/estimator") document.title = "Project Cost Estimator — Sandbox Web Studio";
+    else if (loc === "/audits") document.title = "Free SEO & Automation Audits — Sandbox Web Studio";
+    else if (loc === "/contact") document.title = "Start a Project — Sandbox Web Studio, Chennai";
+    else if (loc === "/journal") document.title = "Journal — Notes from the Studio | Sandbox Web Studio";
+  }, [loc]);
+  return null;
+}
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
+      <Route path="/" component={HomePage} />
+      <Route path="/services/:slug" component={ServicePage} />
+      <Route path="/work/:slug" component={WorkPage} />
+      <Route path="/journal" component={JournalPage} />
+      <Route path="/journal/:slug" component={ArticlePage} />
+      <Route path="/estimator" component={EstimatorPage} />
+      <Route path="/audits" component={AuditsPage} />
+      <Route path="/contact" component={ContactPage} />
+      <Route path="/privacy">{() => <LegalPage kind="privacy" />}</Route>
+      <Route path="/terms">{() => <LegalPage kind="terms" />}</Route>
+      <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
 function App() {
-  useEffect(() => {
-    const message = loginErrorMessage();
-    if (message) toast.error(message);
-  }, []);
-
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
+      <ThemeProvider defaultTheme="dark">
         <TooltipProvider>
-          <Toaster />
-          <Router />
+          <Toaster theme="dark" />
+          <TitleManager />
+          <ScrollToTop />
+          <Suspense fallback={<PageFallback />}>
+            <Router />
+          </Suspense>
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
