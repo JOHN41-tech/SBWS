@@ -1,14 +1,34 @@
-# Sandbox Web Studio
+# Sandbox Web Studio — SBWS
 
-React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
+Premium redesign of the Sandbox Web Studio website (Chennai-based digital agency):
+custom website development, eCommerce, business automation, SEO and maintenance.
 
-- `pnpm dev`: development server; honors `PORT` (default 3000).
-- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
-- `pnpm check` / `pnpm test`: types and application tests.
+**Live concept:** the whole site floats above a fixed iridescent glass 3D environment
+that stays stationary while the interface scrolls.
 
-Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
+## Pages
+- `/` — Hero, About, Services, 13-step Process, Portfolio slider (18 projects), Industries, Why Sandbox, Engagement models, Maintenance plans (CARE / GROWTH / ENTERPRISE), FAQ, Final CTA
+- `/work/:slug` — Case-study pages for all 18 portfolio projects
+- `/services/:slug` — Detail pages for the 5 services
+- `/journal` + `/journal/:slug` — Blog with the 6 migrated articles (search, category filter, table of contents)
+- `/estimator` — Free project cost estimator with indicative INR range
+- `/audits` — Free Website SEO Audit + Free Business Automation Audit request forms
+- `/contact` — Project inquiry form
+- `/privacy`, `/terms` — Legal pages
 
-`server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
+## Stack
+React 19 + TypeScript + Vite, Tailwind CSS 4, Framer Motion, tRPC + Express,
+Drizzle ORM + MySQL, wouter routing. Lead forms (inquiries, estimator, audits,
+newsletter) persist to the database via tRPC.
 
-Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
+## Run locally
+```bash
+pnpm install
+pnpm db:push   # apply Drizzle migrations (needs DATABASE_URL)
+pnpm dev       # dev server on port 3000
+pnpm build     # production build
+```
+
+## Contact
+Sandbox Web Studio · Chennai, Tamil Nadu, India
++91 73055 68806 · +91 73056 19548 · sandbox.studio.in@gmail.com
